@@ -26,7 +26,19 @@ enter some information, such as your country, state, city, organization, and com
 
 Upload your public certificate into the application configuration under 'certificates and secrets'.
 
+## Azure Key Vault
 
+### Create it
+
+### RBAC
+
+### Create example secret
+
+For the demo used example-key as key and example-secret as value
+
+## Python Integration
+
+TODO: Add notes?
 
 ## Sources used
 
