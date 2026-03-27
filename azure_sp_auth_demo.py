@@ -26,10 +26,9 @@ def get_x5t_base64_cert_fingerprint_for_azure(cert_file_path):
         # If PEM fails, attempt to load as DER
         cert = x509.load_der_x509_certificate(cert_data)
         
-    fingerprint_bytes = cert.fingerprint(hashes.SHA256())
     # Convert the bytes object to base 64
-    base64_fingerprint_bytes = base64.b64encode(fingerprint_bytes)
-    return base64_fingerprint_bytes.decode("utf-8")
+    base64_fingerprint = base64.urlsafe_b64encode(cert.fingerprint(hashes.SHA256())).decode("utf-8")
+    return base64_fingerprint
 
 
 def load_private_key(private_key_path):
