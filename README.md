@@ -13,12 +13,20 @@ A small example of how to set up and authenticate to an Azure Service Principal 
 
 ## Generate your certs
 
+### One step
+```sh
+openssl req -x509 -newkey rsa:2048 -nodes -days 365 -keyout privatekey.pem -out public.crt -subj "/C=US/ST=Illinois/L=Chicago/O=jasonbrunelle.com/CN=jasonbrunelle.com"
+```
+
+### Or if preferred more granular control
+
 ```sh
 openssl genrsa -out certificateprivate.key 2048 #Generate your private key with genrsa.
 openssl req -new -key certificateprivate.key -out certificate.csr #Generate a certificate signing request (CSR)
 openssl x509 -req -days 365 -in certificate.csr -signkey certificateprivate.key -out accesstokenwithcertificate.crt #Generate a self-signed certificate: 
 openssl rsa -in certificateprivate.key -pubout -out certificatepublickey.pem #retrieve public key in PEM format from private key. 
 ```
+
 When generating a certificate signing request (CSR -- step 2 above). You will be prompted to 
 enter some information, such as your country, state, city, organization, and common name. 
 

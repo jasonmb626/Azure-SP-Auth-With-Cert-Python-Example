@@ -64,9 +64,9 @@ def get_kv_value(secret_name: str, access_token: str) -> str:
     return res['value']
 
 
-private_key_path = "/home/jason/certificateprivate.key"
+private_key_path = "./privatekey.pem"
 private_key = load_private_key(private_key_path)
-certificate_path = "/home/jason/accesstokenwithcertificate.crt"
+certificate_path = "./public.crt"
 x5ts256 = get_x5t_base64_cert_fingerprint_for_azure(certificate_path)
 tenant_id = 'b61d2486-12f9-42a6-a98b-28d79410d72e'
 client_id = 'df4c1803-5049-45b0-bb59-8c63d6ecf6ac'
