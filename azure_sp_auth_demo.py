@@ -8,10 +8,11 @@ import requests
 
 def get_x5t_base64_cert_fingerprint_for_azure(cert_file_path):
     """
-    Reads an X.509 certificate from a file and returns its Base64url-encoded SHA-1 thumbprint of the X.509 certificate's DER encoding.
+    Reads an X.509 certificate from a file and returns its Base64url-encoded 
+    SHA-256 thumbprint of the X.509 certificate's PEM/DER encoding.
     
     Args:
-        file_path (str): The path to the certificate file (PEM or DER).
+        file_path (str): The path to the certificate file (PEM or DER, crt suffix is fine).
         
     Returns:
         str: The certificate fingerprint in Base64 format.
@@ -26,7 +27,7 @@ def get_x5t_base64_cert_fingerprint_for_azure(cert_file_path):
         # If PEM fails, attempt to load as DER
         cert = x509.load_der_x509_certificate(cert_data)
         
-    # Convert the bytes object to base 64
+    # Convert the bytes object to url-safe base 64
     base64_fingerprint = base64.urlsafe_b64encode(cert.fingerprint(hashes.SHA256())).decode("utf-8")
     return base64_fingerprint
 
